@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyOS - نظام مذاكرتك، وصل لهدفك</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- استيراد خط Tajawal لتطابق الخطوط تماماً -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- القائمة الجانبية اليمنى -->
+        <aside class="sidebar-right">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.18 13.04l-1.34.73L12 19l8.16-4.45-1.34-.73L12 16.5l-6.82-3.46z"/></svg>
+                <h2>StudyOS</h2>
+            </div>
+            <p class="tagline">نظم مذاكرتك، وصل لهدفك</p>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> الرئيسية
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> خطة المذاكرة
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg> المواد
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> الامتحانات
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg> تحليل الأداء
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> المجتمع
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg> المكتبة
+                </a>
+            </nav>
+
+            <!-- زر التثبيت الذكي -->
+            <button id="pwaInstallBtn" class="btn-install" style="display: none;">
+                <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+                تثبيت التطبيق على الهاتف
+            </button>
+        </aside>
+
+        <!-- المحتوى الرئيسي الأوسط -->
+        <main class="main-content">
+            <!-- شريط البحث العلوي -->
+            <header class="top-bar">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" class="icon-search"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <input type="text" placeholder="ابحث عن درس أو مفهوم...">
+                </div>
+                <div class="header-left">
+                    <svg class="top-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 14.5c-3.03 0-5.5-2.47-5.5-5.5S8.97 6.5 12 6.5 17.5 8.97 17.5 12 15.03 17.5 12 17.5z"/></svg>
+                    <div class="notification-bell">
+                        <svg class="top-icon" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                        <span class="bell-badge">3</span>
+                    </div>
+                    <div class="user-avatar"></div>
+                </div>
+            </header>
+
+            <!-- بطاقة الترحيب -->
+            <div class="welcome-row">
+                <div class="welcome-text">
+                    <h1>مرحبا، عبد الرحمن! 👋</h1>
+                    <p>جاهز ليوم جديد من التفوق؟</p>
+                </div>
+                <div class="current-date">
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                    <span id="liveDate">الأحد، 12 مايو 2024</span>
+                </div>
+            </div>
+
+            <!-- لوحة التقدم اليومي المدعومة برمجياً -->
+            <div class="daily-plan-card">
+                <div class="card-title-white">خطة اليوم</div>
+                <div class="plan-grid">
+                    <div class="progress-circle-container">
+                        <div class="progress-text-wrapper">
+                            <span class="progress-percent" id="dailyPercent">0%</span>
+                            <span class="progress-sub" id="dailyStatText">0 من 0 مهام منجزة</span>
+                        </div>
+                        <div class="horizontal-bar-bg">
+                            <div class="horizontal-bar-fill" id="dailyBarFill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="stats-counters">
+                        <div class="stat-item">
+                            <span class="counter-num" id="totalHours">0</span>
+                            <span class="counter-label">إجمالي المهام</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="counter-num" id="doneHours">0</span>
+                            <span class="counter-label">المهام المنجزة</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="counter-num" id="remainingTasks">0</span>
+                            <span class="counter-label">المتبقية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إضافة مهمة وجدول اليوم -->
+            <div class="main-grid-sections">
+                <div class="schedule-panel">
+                    <div class="panel-header">
+                        <h3>جدول ومهام اليوم</h3>
+                        <div class="task-form">
+                            <input type="text" id="taskInput" placeholder="أدخل اسم المادة أو المهمة الجديدة...">
+                            <select id="subjectSelect">
+                                <option value="math">رياضيات</option>
+                                <option value="chem">كيمياء</option>
+                                <option value="phys">فيزياء</option>
+                                <option value="bio">أحياء</option>
+                                <option value="eng">إنجليزي</option>
+                            </select>
+                            <button onclick="addNewTask()" class="btn-add">إضافة</button>
+                        </div>
+                    </div>
+                    <div class="schedule-items" id="tasksContainer">
+                        <!-- تضاف المهام هنا ديناميكياً لتطابق واجهة الاستخدام -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم طرق المذاكرة الفعالة المضافة حديثاً -->
+            <div class="study-strategies-section">
+                <h3>طرق الاستذكار والخطط الفعالة 💡</h3>
+                <div class="strategies-grid">
+                    <div class="strategy-card">
+                        <h4>تقنية فاينمان (Feynman Technique)</h4>
+                        <p>قم بشرح المفهوم أو المادة لشخص آخر بأسلوبك البسيط لتكتشف ثغرات فهمك وتثبيتها فوراً.</p>
+                    </div>
+                    <div class="strategy-card">
+                        <h4>التكرار المتباعد (Spaced Repetition)</h4>
+                        <p>راجع المعلومة بعد ساعة، ثم بعد يوم، ثم بعد أسبوع لمنع الدماغ من الدخول في منحنى النسيان الطبيعي.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- القائمة الجانبية اليسرى (الأداء الفعلي والبومودورو) -->
+        <aside class="sidebar-left">
+            <!-- أداء الأسبوع: ديناميكي بالكامل بناءً على تفاعل الطالب -->
+            <div class="side-card">
+                <h3>أداء هذا الأسبوع</h3>
+                <div class="chart-container">
+                    <div class="chart-bars" id="weeklyChart">
+                        <div class="chart-column"><div class="bar" style="height: 0%;" data-day="السبت"></div><span>السبت</span></div>
+                        <div class="chart-column"><div class="bar" style="height: 0%;" data-day="الأحد"></div><span>الأحد</span></div>
+                        <div class="chart-column"><div class="bar" style="height: 0%;" data-day="الاثنين"></div><span>الاثنين</span></div>
+                        <div class="chart-column"><div class="bar" style="height: 0%;" data-day="الثلاثاء"></div><span>الثلاثاء</span></div>
+                        <div class="chart-column"><div class="bar" style="height: 0%;" data-day="الأربعاء"></div><span>الأربعاء</span></div>
+                        <div class="chart-column"><div class="bar" style="height: 0%;" data-day="الخميس"></div><span>الخميس</span></div>
+                        <div class="chart-column"><div class="bar" style="height: 0%;" data-day="الجمعة"></div><span>الجمعة</span></div>
+                    </div>
+                </div>
+                <div class="chart-status-badge" id="chartBadge">ابدأ بإنجاز المهام لعرض أدائك الفعلي!</div>
+            </div>
+
+            <!-- مؤقت البومودورو المطور بالتحكم الكامل في التوقيت -->
+            <div class="side-card pomodoro-panel">
+                <h3>مؤقت التركيز (Pomodoro)</h3>
+                <div class="timer-settings">
+                    <input type="number" id="customMinutes" value="45" min="1" max="180">
+                    <span>دقيقة</span>
+                    <button onclick="applyCustomTime()" class="btn-apply">تعديل</button>
+                </div>
+                <div class="timer-display" id="pomodoroDisplay">45:00</div>
+                <p class="timer-status">جلسة تركيز</p>
+                <button id="timerBtn" onclick="togglePomodoro()" class="btn-start-session">ابدأ الجلسة</button>
+            </div>
+        </aside>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
